@@ -1,0 +1,24 @@
+Origin of the arrays in this release
+
+Both base.txt and witness.txt are modified derivatives of the public integer
+heights in BalAlperen/c1a-upper-bound (commit below). See LICENSE.txt
+and the unaltered upstream NOTICE.txt for attribution, including earlier
+MIT notices. Those notices are for the upstream materials. Statements
+about "this repository" in NOTICE.txt refer to BalAlperen's repository.
+
+Upstream: https://github.com/BalAlperen/c1a-upper-bound
+Revision: 3be301efa761995bafaf48f16ece17a89e31b926
+File: heights_4194304.i64le.gz
+Compressed SHA-256: 2229e98a1712a955116ce1c98726f0218c1e10001e994167d838e3b40e5bac64
+Raw SHA-256: 9c6285eb18b9752beb57b7652a4e288ff4e521568bf4991939d8a2d20fca19be
+
+Changes for this work (December 2026):
+- base.txt: summed consecutive blocks of 16 of the public 4194304 heights.
+  For each block of sum W, replaced the block by two integer heights W+d
+  and W-d, with d specific to that block. Stored in plain decimal text.
+- witness.txt: starting from this base, rebalanced over the entire grid,
+  releasing the constraints on pair sums but keeping the total mass. Stored
+  in the same text format. These files are not the upstream construction.
+- Both derivative data files are provided under Apache License 2.0 with
+  the upstream notices retained. The other comparison (Du) is not a
+  construction input; its heights are not redistributed.

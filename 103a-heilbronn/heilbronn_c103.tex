@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{citedtheorem}{Theorem A (Fixed-determinant row-lattice count)}
+
+\title{A lower bound of $2/1149$ for the Heilbronn triangle saving exponent}
+\author{Peter Seelman}
+\date{18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Delta(n)$ be the largest minimum area of a triangle formed by three points among $n$ points in the closed unit square $[0,1]^2$. We prove that for every fixed $0 < \gamma < 1$, $\Delta(n) \gg_\gamma n^{-2+\eta}$ with $\eta = 4\gamma/(2296 + 2\gamma)$. In particular, $\eta = 4/2299$ is admissible and $\sup\{\eta : \Delta(n) \gg_\eta n^{-2+\eta}\} \ge 4/2298 = 2/1149$. Building on the composite-modulus construction of Giraudin and the degree-$64$ polynomial family of Lipkinz, we retain all integer lifts in a homogeneous box. Within each cubic-field label separately, we apply an independent random affine paraboloid cap sieve modulo a prime $P$. Short zero-determinant right normals are then bounded using two constrained coordinates modulo $b^{60}$.
+\end{abstract}
+
+\section{Introduction}
+
+For $n \ge 3$, let $\Delta(n)$ denote the maximum over all $n$-point subsets of $[0,1]^2$ of the minimum area of a triangle on three distinct points. Koml\'os, Pintz, and Szemer\'edi \cite{KPS82} proved the longstanding lower bound $\Delta(n) \gg n^{-2} \log n$, whereas upper bounds progressed from $n^{-8/7 + o(1)}$ \cite{KPS81} to $n^{-8/7 - 1/2000}$ \cite{CPZ23} and $n^{-7/6 + \varepsilon}$ \cite{CPZ24}. Define the saving exponent
+\[
+C_{103a} = \sup\bigl\{\eta > 0 : \Delta(n) \gg_\eta n^{-2+\eta}\bigr\}.
+\]
+Following the polynomial saving breakthrough of \cite{OAI26H}, Giraudin \cite{Gir26H} introduced a composite modulus with Frobenius digits, and Lipkinz \cite{LipK68} constructed a degree-$64$ polynomial table with short-window control. Wright \cite{NW2026-103a} then obtained $C_{103a} \ge 4/2605$, recorded in \cite{Teorth103a}, via a multiplicity split of the divisor average. We prove the following improvement.
+
+\begin{theorem}\label{thm:main}
+For every fixed real number $0 < \gamma < 1$,
+\[
+\Delta(n) \gg_\gamma n^{-2+\eta}, \qquad \eta = \frac{4\gamma}{2296 + 2\gamma}.
+\]
+In particular, setting $\gamma = 2296/2297$ shows that $\eta = 4/2299$ is admissible, and taking the supremum over $\gamma < 1$ gives $C_{103a} \ge 4/2298 = 2/1149$.
+\end{theorem}
+
+The theorem leaves admissibility at the endpoint $\eta = 2/1149$ open. Relative to Wright's bound $4/2605$, the saving $2/1149$ is larger by $13.36\%$.
+
+Our proof retains the finite degree-$64$ coefficient table from \cite{LipK68}, reproduced completely in Appendix~\ref{app:k65}, together with the digit exponent $\kappa = 95/32$ and the multiplicity split of \cite{NW2026-103a}. Instead of pruning the lift box or restricting digit words, we keep all $q^3$ integer lifts in the homogeneous box per field label and digit word. For each field label separately, we reduce its lifts modulo a new prime $P$, discard repeated residues, and intersect with an independent uniform invertible affine image of a paraboloid cap in $\mathbb{F}_P^3$. Same-label $\mathbb{Q}$-affinely collinear triples are eliminated deterministically, while joint retention for distinct pairs and triples stays $O(P^{-2})$ and $O(P^{-3})$. For zero-determinant triples with short primitive right normal $\|v\|_\infty < h/8$ and two equal labels, both the exceptional coordinate and the coordinate sum vanish modulo $b^{60}$. This bounds the shell count by $O(R^3/b^{120})$, cancelling $R^3$ against the lattice packing factor.
+
+\section{Polynomial columns and determinant identity}
+
+Let $r \equiv 1 \pmod 3$ be a sufficiently large prime. Fix a noncube $\lambda \in \mathbb{F}_r^\times$ and form the cubic extension $K = \mathbb{F}_r[\beta]$ with $\beta^3 = \lambda$. Because $X^3 - \lambda$ is irreducible over $\mathbb{F}_r$, the element $\zeta = \beta^{r-1}$ is a primitive cube root of unity in $\mathbb{F}_r$. Take all $L = (r-1)r^2$ labels $x = a_0 + a_1\beta + a_2\beta^2 \in K$ with $a_0 \neq 0$. For a three-digit word $\mathbf{w} = (w_0, w_1, w_2) \in \{0,1,2\}^3$, write
+\[
+M_{\mathbf{w}}(x) = \prod_{j=0}^2 \bigl(x^{r^j}\bigr)^{w_j}, \qquad V(x,y,z) = (y-x)(z-x)(z-y).
+\]
+
+Define a degree-$m$ polynomial column $Q_x(T) \in \mathbb{F}_r[T]^3$ with $m = 64$ from the finite block lists $\mathcal{L}_1, \mathcal{L}_2, \mathcal{L}_3$ in Table~\ref{tab:k65} of Appendix~\ref{app:k65}. For each triple $(k, \mathbf{w}, \alpha)$ in list $\mathcal{L}_1$ or $\mathcal{L}_2$, place $\alpha$ times the $\beta^i$-coordinate of $M_{\mathbf{w}}(x)$ at degree $5k + i$ ($0 \le i \le 2$) in row one or row two, respectively. For each triple $(k, \mathbf{w}, \alpha)$ in list $\mathcal{L}_3$, place $\alpha\,\mathrm{Tr}_{K/\mathbb{F}_r}(\beta^s M_{\mathbf{w}}(x))$ at degree $5k + 4 - s$ ($0 \le s \le 4$) in row three. Add $12\,\mathrm{Nm}_{K/\mathbb{F}_r}(x)^2$ at degree $19$ and $-12\,\mathrm{Nm}_{K/\mathbb{F}_r}(x)^2$ at degree $64$ in row three. All unlisted entries vanish.
+
+\begin{lemma}\label{lem:det}
+For every prime $r \equiv 1 \pmod 3$, every noncube $\lambda \in \mathbb{F}_r^\times$, and all labels $x, y, z \in K$,
+\[
+[T^m]\det\bigl(Q_x(T), Q_y(T), Q_z(T)\bigr) = 9\,\mathrm{Nm}_{K/\mathbb{F}_r}\bigl(V(x,y,z)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Introduce independent formal commuting indeterminates $x_j, y_j, z_j$ ($j \in \{0,1,2\}$) representing the Frobenius conjugates $x^{r^j}, y^{r^j}, z^{r^j}$. We have $\mathrm{Tr}_{K/\mathbb{F}_r}(\beta^s v) = \beta^s \sum_{j=0}^2 \zeta^{sj} v^{r^j}$, while three times the $\beta^i$-coordinate of $v \in K$ equals $\beta^{-i} \sum_{j=0}^2 \zeta^{-ij} v^{r^j}$. Multiplying rows one and two by $3$ therefore expresses every entry of $Q_x(T)$ as a universal polynomial in $x_0, x_1, x_2$ over $\mathcal{R} = \mathbb{Z}[\beta, \beta^{-1}, \zeta]/(\zeta^2 + \zeta + 1)$, with Frobenius acting by cyclic rotation. Expanding $[T^m]\det$ over $\mathcal{R}$ yields exact monomial-by-monomial agreement with $81 \prod_{j=0}^2 V(x_j, y_j, z_j)$ across all $216$ nonzero signed monomials and zero remaining terms. Because $r \equiv 1 \pmod 3$ satisfies $r \neq 3$, specializing $(x_j, y_j, z_j) \mapsto (x^{r^j}, y^{r^j}, z^{r^j})$ and dividing by $9$ proves the identity for every such field. This exact expansion over $\mathcal{R}$ is checked in \texttt{check\_heilbronn.py}.
+\end{proof}
+
+Normalize each column $Q_x(T)$ by multiplying by $(3a_0)^{-1}$, the inverse of its row-one constant term. Nonvanishing of $[T^m]\det$ on distinct labels is preserved.
+
+\begin{lemma}\label{lem:struct}
+For normalized columns over $K$:
+\begin{enumerate}
+\item For any two distinct labels $x \neq y$, the top $2 \times 2$ polynomial minor has a nonzero coefficient in degrees $0$ through $4$.
+\item Each pair $(e, f) \in \mathbb{F}_r^2$ of normalized constant terms in rows two and three arises from at most $3r$ labels $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, Table~\ref{tab:k65} shows that only block $k = 0$ enters degrees $0$ through $4$ in rows one and two: $\mathcal{L}_1$ has $(0, \text{001}, 3)$ and $\mathcal{L}_2$ has $(0, \text{011}, 1)$. Evaluating the degree-$\le 2$ truncations of rows one and two at $T = \beta$ gives $3 x^{r^2}$ and $x^r x^{r^2}$, with ratio $x^r / 3$. Because $x \mapsto x^r$ is injective on $K$, the top $2 \times 2$ minor cannot vanish identically in degrees $0$ through $4$ for $x \neq y$.
+
+For part 2, direct expansion from the $k = 0$ blocks gives $e = (a_0^2 - \lambda a_1 a_2)/(3a_0)$ and $f = -3\lambda^2 \theta_2 / a_0$, where
+\[
+\theta_2 = a_0^2 a_2(1 + 2\zeta^2) + a_0 a_1^2(\zeta - 1) + \lambda a_1 a_2^2(\zeta + 2)
+\]
+is the $\beta^2$-coordinate of $x (x^r)^2$, checked symbolically in \texttt{check\_heilbronn.py}. Fix $(e, f)$ and $a_0 \neq 0$, which fixes $a_1 a_2 = (a_0^2 - 3a_0 e)/\lambda$. If $a_1 \neq 0$, substituting $a_2 = (a_1 a_2)/a_1$ and multiplying by $a_1$ yields a cubic in $a_1$ with leading coefficient $a_0(\zeta - 1) \neq 0$, giving at most three solutions for each $a_0 \neq 0$. If $a_1 = 0$, then $a_0 = 3e$, and since $1 + 2\zeta^2 = \pm\sqrt{-3} \neq 0$ in $\mathbb{F}_r$ (as $r \neq 3$), the equation for $f$ fixes $a_2$ uniquely. Hence each fibre has size at most $3(r - 1) + 1 < 3r$.
+\end{proof}
+
+\section{Integer columns, determinant window, and divisor average}
+
+Set $\kappa = 95/32$ and $M = r\lceil r^{\kappa-1} \rceil$. By Bertrand's postulate, choose a prime $b$ satisfying $1200(m+1)^2 r^2 M < b < 2400(m+1)^2 r^2 M$. Define
+\[
+B = rb, \qquad h = r B^m, \qquad \tau = \lfloor B^m / 2 \rfloor, \qquad q = \lceil r^{1529/3} \rceil, \qquad N = hq.
+\]
+Lift the normalized coefficients of $Q_x(T)$ to integers in $[0, r-1]$. At each degree $0 \le j < m$ in row three, add $r d_j$ with integer digit $d_j \in [0, M-1]$, and evaluate at $T = B$ to define the integer column $s(x, d) \in \mathbb{Z}^3$. Its first entry satisfies $s_1(x) \equiv 1 \pmod B$, so $s_1(x)$ is a unit modulo $h$. For fixed $x$, the bottom entry $s_3(x, d) \bmod b^m$ determines $d$ uniquely. At the first index $j$ where two digit words differ, dividing their difference by $b^j$ and reducing modulo $b$ yields $r^{j+1}(d_j - d'_j) \not\equiv 0 \pmod b$ because $\gcd(r, b) = 1$ and $M < b$.
+
+For three columns forming a matrix $S \in \mathbb{Z}^{3 \times 3}$, let $\mathcal{W}$ be the event that $\det S$ lies within $\tau$ of $h\mathbb{Z}$. Every coefficient of the unevaluated polynomial determinant has absolute value at most $12(m+1)^2 r^3 M$. Consequently all terms of degree below $m$ sum to less than $B^m / 50$ in magnitude, while terms of degree above $m$ vanish modulo $h$. Reducing the degree-$m$ coefficient modulo $r$ recovers the normalized field determinant of Lemma~\ref{lem:det}. On three distinct labels, this term lies at distance at least $B^m$ from $h\mathbb{Z}$. Thus $\mathcal{W}$ implies a repeated label and admits at most one integer in $[-\tau, \tau]$ congruent to $\det S \pmod h$.
+
+For distinct labels $x \neq y$, Lemma~\ref{lem:struct} implies that the first nonzero integer coefficient of the top $2 \times 2$ minor of $(s(x, d), s(y, d'))$ occurs at degree at most $4$ and has magnitude at most $10 r^2 < b$. Its $b$-adic valuation is at most $4$. Write $J = b^{m-4} = b^{60}$. If $S$ has labels $(x, x, y)$ and $v = (v_1, v_2, v_3) \in \mathbb{Z}^3$ satisfies $S v \equiv 0 \pmod h$, then for $t = v_3$ and $\sigma = v_1 + v_2 + v_3$ we have
+\[
+J \mid t, \qquad J \mid \sigma.
+\]
+Indeed, the top two rows read $s_1(x)\sigma + (s_1(y) - s_1(x))t \equiv 0$ and its row-two counterpart modulo $h$; eliminating $\sigma$ yields $J \mid t$, and the unit $s_1(x)$ gives $J \mid \sigma$. When all three labels coincide, $h \mid \sigma$ immediately.
+
+\begin{lemma}\label{lem:div}
+Take three independent uniform labels and digit words, and let $D$ be the greatest common divisor of $h$ and all $2 \times 2$ minors of $S$. Then $\mathbb{E}[D \mathbf{1}_{\mathcal{W}}] \ll r^{-3}$.
+\end{lemma}
+
+\begin{proof}
+Bound $D$ by the sum of $r^i b^j$ over all $0 \le i \le m+1$ and $0 \le j \le m$ with $r^i b^j \mid D$. Condition on the labels and the first digit word. The minors of rows one and three prescribe both remaining bottom entries modulo $r^i b^j$. Divisibility by $b^j$ determines the first $j$ digits in each word. Every factor of $r$ beyond $j+1$ determines a fresh digit modulo $r$, since position $\ell$ carries factor $r^{\ell+1} b^\ell$ and $r \mid M$. Thus the conditional probability is at most $M^{-2j} r^{-2\max(i-1-j, 0)}$.
+
+In powers of $r$, the weighted contribution is at most $i - 2\max(i-1-j, 0) + j(2-\kappa) \le 1 + j(3-\kappa)$. If all three labels agree, the label event has probability $L^{-2} \asymp r^{-6}$ and $1 + 64(3 - 95/32) = 3$, giving $O(r^{-3})$. If exactly two labels agree, the label probability is $O(r^{-3})$ and the early minor gives $j \le 4$. When $i + j > 0$, divisibility forces equal normalized constant entries $(e, f)$ on the two distinct labels. Modulo $r$ this is immediate. Modulo $b$, the row-two constant entries lie in $[0, r-1]$ while the row-three constant entries including digit noise lie in $[0, rM-1]$ with $rM < b$. By Lemma~\ref{lem:struct}, matching $(e, f)$ costs another factor $O(r^{-2})$, and $1 + 4(3 - 95/32) = 9/8 < 2$. The case $i = j = 0$ needs no extra factor. Summing over the constantly many pairs $(i, j)$ proves the claim.
+\end{proof}
+
+\section{Per-label random affine paraboloid cap sieve}
+
+Choose one uniform matrix $G \in \mathrm{SL}_3(\mathbb{Z}/h\mathbb{Z})$. For each label $x$ and digit word $d$, include all $q^3$ integer lifts $Y \in [0, N)^2 \times [N, 2N)$ satisfying $Y \equiv G s(x, d) \pmod h$, tagged by $x$. Each label supplies $F = M^m q^3$ distinct lifts, yielding $N_{\mathrm{pool}} = LF$ candidates in total. Each lift $Y = (Y_1, Y_2, Y_3)$ projects to $(Y_1/Y_3, Y_2/Y_3) \in [0,1]^2$.
+
+By Bertrand's postulate, choose a prime $P$ with $16\lceil F^{1/3}\rceil < P < 32\lceil F^{1/3}\rceil$; for large $r$, $P > \max(q, b, r)$. Fix a nonsquare $\nu \in \mathbb{F}_P^\times$ and let
+\[
+\mathcal{C}_0 = \bigl\{(s_1, s_2, s_1^2 - \nu s_2^2) : s_1, s_2 \in \mathbb{F}_P\bigr\} \subset \mathbb{F}_P^3.
+\]
+No line meets $\mathcal{C}_0$ in three points: a nonvertical line in direction $(\xi_1, \xi_2) \neq (0,0)$ produces a quadratic with leading coefficient $\xi_1^2 - \nu \xi_2^2 \neq 0$, and a vertical line meets $\mathcal{C}_0$ once.
+
+For each label $x$ independently, select a uniform invertible affine map $\Phi_x$ on $\mathbb{F}_P^3$ and put $\mathcal{C}_x = \Phi_x(\mathcal{C}_0)$. Within label $x$, discard every candidate whose residue modulo $P$ matches another candidate of label $x$, then retain every remaining candidate whose residue lies in $\mathcal{C}_x$.
+
+\begin{lemma}\label{lem:sieve}
+The per-label cap sieve satisfies:
+\begin{enumerate}
+\item The expected number of surviving candidates is at least $N_{\mathrm{pool}} / (2P)$.
+\item Conditional on $G$, any two or three distinct tagged candidates survive jointly with probability $O(P^{-2})$ or $O(P^{-3})$, respectively.
+\item No three candidates of the same label that are affinely collinear over $\mathbb{Q}$ can survive.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, fix a label $x$. Two lifts of the same digit word differ by $h z$ with $z \in (-q, q)^3 \setminus \{0\}$ and cannot collide modulo $P$ because $P > q$ and $P \nmid h$. For two distinct digit words of label $x$, write $g < h$ for the gcd of $h$ and the coordinates of their source difference. Over each prime power dividing $h$, determinant-one operations send any primitive vector to the first basis vector. Factoring out $g$ and applying the Chinese Remainder Theorem shows that, conditional on the first source over uniform $G \in \mathrm{SL}_3(\mathbb{Z}/h\mathbb{Z})$, the rotated difference modulo $h$ is uniform on the residues having gcd $g$ with $h$. Because $h$ has only two prime factors, at least $(h/g)^3 / 2$ such residues exist. Conditional on $G$, fixing the first lift determines at most one second lift per integer difference, giving conditional probability at most $q^{-3}$ and unconditional probability at most $2(g/N)^3$. A collision requires a nonzero difference in $(Pg\mathbb{Z})^3 \cap (-N, N)^3$. There are none if $N \le Pg$, and at most $(3N/(Pg))^3$ otherwise. Each ordered same-label pair collides with probability at most $54 / P^3$. Summing over all ordered pairs loses in expectation at most $54 N_{\mathrm{pool}} F / P^3 < N_{\mathrm{pool}} / 2$ candidates. Every surviving residue hits $\mathcal{C}_x$ with probability $P^2 / P^3 = 1/P$.
+
+For part 2, conditional on $G$, independent labels multiply their survival probabilities. Within a single label, coincident residues have been removed, and collinear triples have survival probability zero because $\mathcal{C}_x$ is a cap. The invertible affine group acts transitively on ordered distinct pairs and on ordered affinely independent triples in $\mathbb{F}_P^3$, yielding joint retention probabilities
+\[
+\frac{P^2(P^2-1)}{P^3(P^3-1)} = O(P^{-2}), \qquad \frac{P^2(P^2-1)(P^2-2)}{P^3(P^3-1)(P^3-P)} = O(P^{-3}).
+\]
+
+For part 3, three $\mathbb{Q}$-affinely collinear integer points have vanishing affine $2 \times 2$ minors over $\mathbb{Z}$. Those minors remain zero modulo $P$, so the residues are either collinear or not distinct, and the sieve removes both.
+\end{proof}
+
+\section{Bad pairs and bad triples before selection}
+
+Take independent uniform tagged candidates from the full pool conditional on $G$, then average over $G$. By Lemma~\ref{lem:sieve}, same-label $\mathbb{Q}$-affinely collinear triples are excluded deterministically.
+
+\paragraph{Equal projections.}
+A fixed projected point defines a primitive integer ray. For a label $x$, any lift on that ray must satisfy the first row of $G^{-1}$ modulo $h$ with prescribed unit value $s_1(x)$, determining the ray multiplier modulo $h$. Because the multiplier is at most $2N = 2hq$, there are $O(q)$ lifts per label on the ray, and each fixes the digit word uniquely. Two independent candidates therefore share a projection with probability $O(q / (M^m q^3)) = O(1/(M^m q^2))$.
+
+\paragraph{Orbit cardinality and row lattice.}
+Fix the source matrix $S$ of a triple. Since $s_1(x)$ is a unit modulo $h$, the Smith normal form of $S$ modulo $h$ is $\mathrm{diag}(1, D, E)$ with $D \mid E \mid h$. Let $\Lambda \subseteq \mathbb{Z}^3$ be the full preimage of the row module of $S$ modulo $h$. Then $\Lambda$ has index $I = DE$ in $\mathbb{Z}^3$, contains $h\mathbb{Z}^3$, and contains every row of any lift matrix $Y$. The right kernel of $S$ modulo $h$ has size $I$.
+
+Conjugate the left action of $\mathrm{SL}_3(\mathbb{Z}/h\mathbb{Z})$ by the Smith row transformation and cancel the column transformation. In the stabilizer of $\mathrm{diag}(1, D, E)$, column one is fixed, column two has at most $D^3$ choices, and column three has at most $E^2$ choices. Over each prime power $\ell^k \parallel h$, column three is fixed modulo $\ell^k / \gcd(\ell^k, E)$, and unimodularity ensures a unit cofactor in column three so the determinant equation determines one entry. Because $|\mathrm{SL}_3(\mathbb{Z}/h\mathbb{Z})| = h^8 \prod_{\ell \mid h} (1-\ell^{-2})(1-\ell^{-3}) \gg h^8$, the orbit of $S$ has size $\gg h^8 / (D^3 E^2)$. Since each lift matrix has conditional weight $q^{-9}$, every admissible lift matrix $Y$ occurs with probability at most
+\begin{equation}\label{eq:matprob}
+O\!\left(\frac{D^3 E^2}{h^8 q^9}\right) = O\!\left(\frac{h D^3 E^2}{N^9}\right).
+\end{equation}
+
+\paragraph{Nonzero determinant.}
+We invoke the fixed-determinant row-lattice estimate from \cite{OAI26H}, as formally verified in Lean in \cite{LipK68} (\texttt{RowLatticeFixedDet.card\_le}).
+
+\begin{citedtheorem}[\cite{OAI26H,LipK68}]
+Let $h \ge 1$ be an integer, let $\Lambda \subseteq \mathbb{Z}^3$ be the full preimage of the row module of a matrix in $(\mathbb{Z}/h\mathbb{Z})^{3 \times 3}$ of index $I = [\mathbb{Z}^3 : \Lambda]$, let $U \ge 1$, and let $\delta_0 \in \mathbb{Z} \setminus \{0\}$. The number of matrices $Y \in \mathbb{Z}^{3 \times 3}$ whose rows belong to $\Lambda$, have Euclidean norm at most $U$, and satisfy $\det Y = \delta_0$ is $O(U^6 \log^2(2U) / I^2)$ with an absolute implied constant.
+\end{citedtheorem}
+
+For any lift matrix $Y$ with columns in $[0, N)^2 \times [N, 2N)$, each row has Euclidean norm at most $\sqrt{3} \cdot 2N < 4N$, so Theorem~A applies with $U = 4N$. By Section 3, inside $\mathcal{W}$ there is at most one nonzero integer $\delta_0 \in [-\tau, \tau]$ with $\delta_0 \equiv \det S \pmod h$. Multiplying the count $O(N^6 \log^2(2N) / I^2)$ by \eqref{eq:matprob} gives $O(h D \log^2(2N) / N^3)$ conditional on $S$. Averaging via Lemma~\ref{lem:div} yields $O(h \log^2(2N) / (N^3 r^3))$.
+
+\paragraph{Zero determinant.}
+Assume the three columns have distinct projections. Then $\mathrm{rank}(Y) = 2$, so $Y$ admits a primitive integer right normal $v \in \mathbb{Z}^3$ with all coordinates nonzero and $\|v\|_\infty \ll N^2$ (given by the cross product of two independent rows). Because $Sv \equiv 0 \pmod h$, primitivity of $v$ and $h\mathbb{Z}^3 \subseteq \Lambda$ imply $\{z \cdot v : z \in \Lambda\} = h\mathbb{Z}$. Also $v \bmod h$ has additive order $h$ in the right kernel of $S$, whose exponent is $E$, so $E = h$.
+
+Cover $1 \le \|v\|_\infty \ll N^2$ by $O(\log(2N))$ dyadic shells $R \le \|v\|_\infty < 2R$. Extending a basis of the rank-two lattice $\Lambda \cap v^\perp$ by a vector pairing with $v$ to $h$ gives covolume $I \|v\|_2 / h$. If at least one lift matrix exists for $v$, then $\Lambda \cap v^\perp$ contains two independent rows of Euclidean length at most $4N$. Translating their fundamental parallelogram to each lattice point of length at most $4N$ packs disjoint interiors inside a disk of radius $12N$ within each coset of that sublattice, bounding the point count by $O(N^2 h / (IR))$. Cubing this count and multiplying by \eqref{eq:matprob} with $E = h$ bounds the probability per primitive normal $v$ by
+\begin{equation}\label{eq:normalprob}
+O\!\left(\frac{h^4}{E N^3 R^3}\right) = O\!\left(\frac{h^3}{N^3 R^3}\right).
+\end{equation}
+
+Split the dyadic shells at $R = h/8$:
+\begin{itemize}
+\item \textbf{Long normals ($R \ge h/8$).} Each of the $I$ kernel residues modulo $h$ has $O((R/h)^3)$ integer lifts in the shell. Multiplying by \eqref{eq:normalprob} gives $O(I/N^3) = O(hD/N^3)$ conditional on $S$, and zero outside $\mathcal{W}$. Averaging by Lemma~\ref{lem:div} yields $O(h / (N^3 r^3))$ per shell.
+\item \textbf{Short normals ($R < h/8$).} Three distinct labels cannot lie in $\mathcal{W}$. Three equal labels force $h \mid \sigma$ and $|\sigma| < 6R < h$, hence $\sigma = 0$, which is a same-label affine collinearity excluded by Lemma~\ref{lem:sieve}. For two equal labels, fix their positions and label values. By Section 3, both the nonzero exceptional coordinate $t$ and the sum $\sigma$ are divisible by $J = b^{60}$. Thus $2R > J$, and choosing $t$, $\sigma$, and one remaining coordinate allows $O(R^3 / J^2)$ primitive normals $v$. For each fixed primitive $v$, at least one entry is a unit modulo $b^m$. In row three, the other two digit words determine the remaining digit word modulo $b^m$ and hence uniquely by digit recovery, contributing $M^{-m}$ before counting lifts. Combining the $O(r^{-3})$ label probability, the $O(R^3 / J^2)$ normal count, the $M^{-m}$ digit factor, and \eqref{eq:normalprob} cancels $R^3$ and leaves
+\[
+O\!\left(\frac{h^3}{N^3 r^3 J^2 M^m}\right)
+\]
+per shell. Because $h^2 / (J^2 M^m) \asymp r^{-81/4}$, this is negligible relative to $O(h / (N^3 r^3))$.
+\end{itemize}
+
+Summing over the $O(\log(2N))$ shells and combining nonzero and zero determinants shows that the full-pool probability of a bad triple with distinct projections, excluding same-label affine collinearities, is $O(h \log^2(2N) / (N^3 r^3))$.
+
+\section{Alteration and interpolation}
+
+Table~\ref{tab:exponents} lists the rational powers of $r$, up to fixed positive constants, as verified by \texttt{check\_heilbronn.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Power-of-$r$ exponents for the degree-$64$ construction ($m = 64$, $\kappa = 95/32$).}
+\label{tab:exponents}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Quantity & $M^m$ & $B^m$ & $h$ & $J$ & $q$ & $P$ & $N_{\mathrm{pool}}$ & $N^3/\tau$ \\
+\midrule
+Exponent of $r$ & $190$ & $382$ & $383$ & $2385/8$ & $1529/3$ & $573$ & $1722$ & $2296$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $0 < \gamma < 1$ and put $n_0 = \lfloor r^\gamma \sqrt{N^3 / \tau} \rfloor \asymp r^{1148 + \gamma}$. Independently thin the sieve survivors of Lemma~\ref{lem:sieve} with probability $4 n_0 P / N_{\mathrm{pool}} \asymp r^{\gamma - 1}$, which is less than $1$ for large $r$. The expected number of retained points is at least $2 n_0$. For fixed $G$, sum the joint retention bounds of Lemma~\ref{lem:sieve} over distinct tagged tuples, bound by ordered tuples with replacement, and average over $G$. The expected numbers of surviving bad pairs and bad triples are at most
+\[
+O\!\left(\frac{n_0^2}{M^m q^2}\right), \qquad O\!\left(\frac{n_0^3 h \log^2(2N)}{N^3 r^3}\right).
+\]
+Dividing by $n_0$ yields $O(r^{\gamma - 184/3})$ (at most $O(r^{-181/3})$ since $\gamma < 1$) and $O(r^{2\gamma - 2}\log^2 r)$, both tending to zero as $r \to \infty$. Thus for large $r$, some outcome retains at least $n_0$ points after deleting one point per bad pair or bad triple. Every surviving triple has distinct projections and triangle area at least
+\[
+\frac{\tau}{16 N^3} \gg_\gamma \frac{r^{2\gamma}}{n_0^2} \asymp n_0^{-2 + 4\gamma/(2296 + 2\gamma)}.
+\]
+
+By the prime number theorem in arithmetic progressions, every sufficiently large $Z$ admits a prime $r \equiv 1 \pmod 3$ in $[Z, 2Z]$. Choosing $Z$ a suitable constant times $n^{1/(1148+\gamma)}$ ensures $n \le n_0 \ll_\gamma n$, and selecting any $n$ surviving points yields Theorem~\ref{thm:main}.
+\end{proof}
+
+\paragraph{Code availability.}
+The arXiv ancillary files \path{anc/k65.json}, \path{anc/check_heilbronn.py}, \path{anc/heilbronn.cpp}, and \path{anc/verify.sh} reproduce all finite checks. They verify the $216$-term identity of Lemma~\ref{lem:det}, the fibre polynomial of Lemma~\ref{lem:struct}, and all rational power inequalities in Table~\ref{tab:exponents} and Lemma~\ref{lem:div}. They also check all $\binom{294}{3} = 4{,}192{,}244$ unordered distinct label triples over $\mathbb{F}_{343}$, the cap secant property over $\mathbb{F}_{29}$, and sample lifts at a $2{,}503$-bit modulus. The asymptotic counting steps are proved in the text above using Theorem~A from \cite{OAI26H,LipK68}.
+
+\paragraph{AI disclosure.}
+AI tools assisted with the proof development, verification scripts, and drafting under the author's direction, with automated multi-model verification.
+
+\begin{thebibliography}{99}
+\bibitem{KPS81}
+J.~Koml\'os, J.~Pintz, and E.~Szemer\'edi, \emph{On Heilbronn's triangle problem}, J. London Math. Soc. (2) 24 (1981), 385--396.
+
+\bibitem{KPS82}
+J.~Koml\'os, J.~Pintz, and E.~Szemer\'edi, \emph{A lower bound for Heilbronn's problem}, J. London Math. Soc. (2) 25 (1982), 13--24.
+
+\bibitem{CPZ23}
+A.~Cohen, C.~Pohoata, and D.~Zakharov, \emph{A new upper bound for the Heilbronn triangle problem}, arXiv:2305.18253, 2023.
+
+\bibitem{CPZ24}
+A.~Cohen, C.~Pohoata, and D.~Zakharov, \emph{Lower bounds for incidences}, arXiv:2409.07658, 2024 (revised 2025).
+
+\bibitem{OAI26H}
+OpenAI, \emph{A power improvement in the Heilbronn triangle lower bound}, 25 September 2026, \url{https://github.com/openai/math/tree/main/preprints/A-power-improvement-in-the-Heilbronn-triangle-lower-bound-September-25-2026}.
+
+\bibitem{Gir26H}
+D.~Niedbala Giraudin, \emph{A composite modulus and Frobenius digits in the Heilbronn triangle construction}, preprint, November 2026, \url{https://hexagonmath.org/pdf/2611.00095v1}.
+
+\bibitem{LipK68}
+A.~Lipkinz, \emph{K68 construction and fixed-determinant row-lattice Lean formalization}, December 2026, commit \texttt{c8efbafe}, \url{https://github.com/pumpkinhe4d/heilbronn-lean/tree/c8efbafe67a9ff426328bac7ea72112a1f3505c4}.
+
+\bibitem{NW2026-103a}
+D.~Wright (NIGHTFALL), \emph{A lower bound for the Heilbronn triangle saving exponent}, 17 December 2026, commit \texttt{80b7e535}, \url{https://github.com/d3lefts/d3lefts/tree/80b7e53512d28f46d536c2565ca1b516752b4fa1/research/optimization-constants/2026-12-17/103a}.
+
+\bibitem{Teorth103a}
+T.~Tao et al., \emph{Optimization problems repository, constant 103a}, accessed 18 December 2026, commit \texttt{cbeeeacc}, \url{https://github.com/teorth/optimizationproblems/blob/cbeeeacc5cd42ff0add9d3ce9b89ab1fde87fc1e/constants/103a.md}.
+\end{thebibliography}
+
+\appendix
+\section{Degree-64 block specification}\label{app:k65}
+
+Table~\ref{tab:k65} prints all $21$ generating block triples of \path{anc/k65.json} from \cite{LipK68}: $6$ in $\mathcal{L}_1$, $8$ in $\mathcal{L}_2$, and $7$ in $\mathcal{L}_3$. Together with the two row-three norm corrections $+12\,\mathrm{Nm}(x)^2$ at degree $19$ and $-12\,\mathrm{Nm}(x)^2$ at degree $64$, they generate all $65$ polynomial positions of $Q_x(T)$ in Section~2.
+
+\begin{table}[ht!]
+\centering
+\caption{Exact generating block triples $(k, \mathbf{w}, \alpha)$ defining rows one ($\mathcal{L}_1$), two ($\mathcal{L}_2$), and three ($\mathcal{L}_3$) of $Q_x(T)$.}
+\label{tab:k65}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Row 1 ($\mathcal{L}_1$) & Row 2 ($\mathcal{L}_2$) & Row 3 ($\mathcal{L}_3$) \\
+\midrule
+$(0, \text{001}, 3)$ & $(0, \text{011}, 1)$ & $(0, \text{120}, -3)$ \\
+$(2, \text{002}, -3)$ & $(1, \text{210}, 1)$ & $(1, \text{221}, -3)$ \\
+$(4, \text{102}, 3)$ & $(2, \text{111}, 1)$ & $(3, \text{222}, -3)$ \\
+$(6, \text{012}, 1)$ & $(4, \text{112}, 1)$ & $(7, \text{021}, 1)$ \\
+$(7, \text{000}, 3)$ & $(6, \text{201}, 1)$ & $(8, \text{220}, 3)$ \\
+$(12, \text{202}, 3)$ & $(9, \text{110}, 1)$ & $(9, \text{121}, 3)$ \\
+ & $(10, \text{211}, 1)$ & $(11, \text{122}, 3)$ \\
+ & $(12, \text{212}, 1)$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

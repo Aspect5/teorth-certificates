@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{A doubled circle bound for the Barnard-Steinerberger constant}
+\author{Peter Seelman}
+\date{18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For nonnegative $f \in L^1(\mathbb{R})$ with $\int_{\mathbb{R}} f = 1$, define $(f \star f)(t) = \int_{\mathbb{R}} f(y)f(y+t)\,dy$ and let $C_{1c} = \sup_f \operatorname*{ess\,inf}_{|t| \le 1} (f \star f)(t)$. We prove $C_{1c} \le 821517/2000000 = 0.4107585$, improving the previous bound $0.4107671442$ by $8.6442 \times 10^{-6}$. Building on the periodic reduction of Sonny, we lift the sampling law to the doubled circle of period $2L_0 > 2.796 > 2$. Three degree-$16$ Chebyshev lower envelopes force central mass onto one lift, and a variance lower bound cancels opposite-lift overlap against retained excess difference measure across four disjoint rectangles. Finite rational inequalities and polynomial envelopes are verified in exact rational arithmetic (Python standard library only).
+\end{abstract}
+
+\section{Main result and doubled-period decomposition}
+
+For nonnegative $f \in L^1(\mathbb{R})$ with $\int_{\mathbb{R}} f = 1$, define its autocorrelation $(f \star f)(t) = \int_{\mathbb{R}} f(y)f(y+t)\,dy$. The Barnard-Steinerberger constant \cite{BS2020,MR2020} is
+\[
+C_{1c} = \sup\Bigl\{\operatorname*{ess\,inf}_{|t| \le 1} (f \star f)(t) : f \in L^1(\mathbb{R}),\ f \ge 0,\ \int_{\mathbb{R}} f = 1\Bigr\}.
+\]
+Barnard and Steinerberger \cite{BS2020} established the linear Fourier upper bound $C_{1c} \le 1/(2(1+\theta_0)) = 0.4107675\ldots$, where $\theta_0 = -\min_t \sin t / t$, and Madrid and Ramos \cite[Theorem 4.1]{MR2020} proved that dual test-function arguments of that form cannot improve on this threshold. Sonny \cite{Son2026} passed the barrier using a nonlinear spike-bulk dual on a circle of period $L_0$, later sharpened to $0.4107671442$ by Wright \cite{NW2026-1cL} (recorded in \cite{Teorth1c}). Lifting the sampling law to the doubled circle of period $2L_0$ yields the following improvement.
+
+\begin{theorem}\label{thm:c1c}
+$C_{1c} \le m = 821517/2000000 = 0.4107585$.
+\end{theorem}
+
+Every terminating decimal below denotes an exact rational number. Suppose for contradiction that some nonnegative $f \in L^1(\mathbb{R})$ with $\int_{\mathbb{R}} f = 1$ satisfies $(f \star f)(t) \ge m$ almost everywhere on $[-1, 1]$. Fix frequency $\omega = 4.4934$ and period $L_0 = 2\pi / \omega \in (1.398, 1.399)$, so $2L_0 > 2.796 > 2$. Identify $\mathbb{T}_{2L_0} = \mathbb{R}/(2L_0\mathbb{Z})$ with $[0, 2L_0)$ and $\mathbb{T}_{L_0} = \mathbb{R}/(L_0\mathbb{Z})$ with $[0, L_0)$. Let $\mu$ be the pushforward of $f(y)\,dy$ to $\mathbb{T}_{2L_0}$, and let $\nu$ be its further reduction to $\mathbb{T}_{L_0}$. Both laws have densities, so neither carries atoms or boundary mass. Denote circular distance to zero by $|z|_{L_0}$ or $|z|_{2L_0}$.
+
+Because $2L_0 > 2$, the interval $[-1, 1]$ embeds injectively into $\mathbb{T}_{2L_0}$. By Tonelli's theorem, the law $G$ of the difference of two independent draws from $\mu$ on $\mathbb{T}_{2L_0}$ decomposes as
+\[
+G = m\,\mathbf{1}_{|z|_{2L_0} \le 1}\,dz + H, \qquad H \ge 0, \qquad H(\mathbb{T}_{2L_0}) = 1 - 2m.
+\]
+Its reduction $\bar{G}$ to $\mathbb{T}_{L_0}$ has uniform density $m W(z)\,dz$, where $W(z) = 1$ for $|z|_{L_0} < L_0 - 1$ and $W(z) = 2$ elsewhere almost everywhere. Set $c = |\int e^{i\omega z}\,d\nu(z)|$, $\phi(z) = 1 - \cos(\omega z)$, and $s_j = 1 - 2m + 2m \sin(j\omega)/(j\omega)$. Since the Fourier coefficients of $G$ at frequencies $j\omega$ equal $|\widehat{\nu}(j)|^2$,
+\[
+c^2 + \int \phi\,dH = s_1 \le \delta, \qquad \biggl|\int e^{ij\omega z}\,d\nu(z)\biggr| \le \sqrt{s_j} \le M_j \quad (1 \le j \le 16),
+\]
+where $\delta$ and $M_j$ are the exact rational upper enclosures computed in \texttt{window.py}.
+
+Define the nonnegative trigonometric kernel
+\[
+P(z) = \biggl|\frac{1}{500}\sum_{j=0}^5 w_j e^{ij\omega z}\biggr|^2 = \sum_{j=0}^5 p_j \cos(j\omega z), \qquad \mathbf{w} = (33, 87, 130, 130, 87, 33).
+\]
+Each $p_j$ is positive, $\sum_{j=0}^5 p_j = 1$, and $1 \ge P(z) \ge 1 - B |z|_{L_0}^2$ with $B = 36$, because $\frac{1}{2}\sum_{j=1}^5 p_j (j\omega)^2 \approx 35.09 \le 36$ and $1 - \cos t \le t^2/2$. Uniformly in $y$,
+\[
+\int P(z - y)\,d\nu(z) \le L := u + p_1 c, \qquad u := p_0 + \sum_{j=2}^5 p_j M_j, \qquad 0.4 < u \le L < U := 0.406.
+\]
+
+Put $r = 0.015$, $\tau_r(z) = (1 - |z|_{L_0}^2 / r^2)_+$, and $A(z) = \int \tau_r(z - y)\,d\nu(y)$. Translate so that $a = \max A = A(0)$, which exists by continuity, and note $a \le L$ because $\tau_r \le P$. Let $b$ be the checker's positive rational lower enclosure of $\phi(r)$. Because $\sin(t)/t$ decreases on $(0, \pi/2]$ and $\phi$ increases on $[0, L_0/2]$, the function $\psi = \tau_r - 1 + \phi / b$ is nonnegative everywhere. Writing $E_0 = 4mr/3$ and integrating $\tau_r$ against $G$ gives
+\begin{equation}\label{eq:excess}
+a \ge I := \int A\,d\nu = \int \tau_r\,dG \ge J + \frac{c^2}{b} + \int \psi\,dH, \qquad J := 1 - 2m + E_0 - \frac{\delta}{b} > 0.17.
+\end{equation}
+Retaining the nonnegative term $\int \psi\,dH$ allows Section~4 to cancel opposite-lift pairs separated by nearly one period $L_0$ on $\mathbb{T}_{2L_0}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_c1c_doubled_circle.pdf}
+\caption{Panel A compares the piecewise-affine target $F_0(t) - h'K(t)$ against the degree-$16$ Chebyshev lower envelopes from Appendix~\ref{app:duals} across the discontinuity at $t = -0.145$. Panel B plots the verified contradiction margin across all $2{,}400$ bands of $g = L - a$ on a logarithmic scale.}
+\label{fig:c1c}
+\end{figure}
+
+\section{Local parabolic window estimates}
+
+Set $q = \nu([-r, r]) \ge a$. Differentiating $A$ at its maximum $0$ via dominated convergence, using the Lipschitz constant $2/r$ and the absence of atoms at $\pm r$, gives $\int_{-r}^r z\,d\nu(z) = 0$. The unnormalized second moment on $[-r, r]$ equals $(q - a)r^2$, and $\int P\,d\nu \le L$ gives $q - a \le (L - a)/(1 - Br^2)$.
+
+Put $g = L - a$. Partition $[0, 0.24) \supset [0, U - 0.17]$ into $2{,}400$ bands $g \in [g_0, g_1]$ with $g_0 = i/10000$ and $g_1 = (i+1)/10000$ ($0 \le i < 2400$). On each band, define
+\[
+a_* = \max(0.17, u - g_1), \qquad V = \frac{g_1}{1 - Br^2}, \qquad \Gamma = \frac{\min(1.052, 1 + V/(2a_*))}{a_*},
+\]
+so $a \ge a_*$ and $q - a \le V$. We bound $A$ near $0$ by $\theta P$, where $\theta = (1 - \lambda)a + \lambda L$, across three regimes:
+\begin{itemize}
+\item Ordinary regime ($a_* < 0.34$): radius $s = 0.05$, weight $\lambda = B/150$.
+\item Middle regime ($0.34 \le a_* < 0.366$): radius $s = 0.05$, weight $\lambda = 4 B r^2$.
+\item Doubled regime ($a_* \ge 0.366$): radius $s = 0.12$, weight $\lambda = 4 B r^2$.
+\end{itemize}
+
+\begin{lemma}\label{lem:central}
+In every regime, $A(z) \le \theta P(z)$ for all $|z|_{L_0} \le s$.
+\end{lemma}
+
+\begin{proof}
+Set $\beta = B/\lambda$. For $|z|_{L_0} \le s$ in the ordinary regime, or $|z|_{L_0} \le r$ in the other two regimes, we claim
+\[
+\tau_r(y) + \tau_r(y - z) \le 2(1 - \beta z^2) P(y - z/2),
+\]
+taking the shortest representative of $z$. If both terms are positive, put $w = y - z/2$ in the common unwrapped interval; then $\tau_r(y) + \tau_r(y - z) = 2(1 - w^2/r^2 - z^2/(4r^2))$. Since $B = 36 \le 1/r^2 = 40000/9$ and $\beta \le 1/(4r^2) = 10000/9$ in all three regimes, we have
+\[
+1 - \frac{w^2}{r^2} - \frac{z^2}{4r^2} \le (1 - \beta z^2)(1 - B w^2) \le (1 - \beta z^2) P(w).
+\]
+If only one term is positive, then $|w|_{L_0} \le r + |z|/2$, and direct arithmetic gives $2(1 - \beta z^2)(1 - B(r + |z|/2)^2) \ge 1$. Integrating against $\nu$ yields $2A(z) \le a + A(z) \le 2L(1 - \beta z^2)$. Taking the convex combination of $A(z) \le L(1 - \beta z^2)$ and $A(z) \le a$ with weights $\lambda$ and $1 - \lambda$ yields $A(z) \le \theta - BLz^2 \le \theta P(z)$.
+
+In the middle and doubled regimes, for $r \le |z|_{L_0} \le 2r$, we claim $\tau_r(y) + \tau_r(y - z) \le \frac{3}{2} P(y - z/2)$. When both terms are positive, $|z| \ge r$ gives $2(1 - w^2/r^2 - z^2/(4r^2)) \le \frac{3}{2} - 2w^2/r^2 \le \frac{3}{2}(1 - Bw^2)$ because $2/r^2 > \frac{3}{2}B$. When only one term is positive, $|w|_{L_0} \le 2r$ gives $\frac{3}{2} P(w) \ge \frac{3}{2}(1 - 4Br^2) = 1.4514 \ge 1$. Integrating yields $A(z) \le 3U/4 \le 0.34(1 - 4Br^2) \le \theta P(z)$. For $2r \le |z|_{L_0} \le s$, the two windows are disjoint, so $a + A(z) \le U / (1 - B(r + s/2)^2)$ and hence $A(z) \le a_*(1 - Bs^2) \le \theta P(z)$ by the bottom-of-regime inequality.
+\end{proof}
+
+To cap the parabolic average away from zero on either circle $\mathbb{T}_\Pi$ ($\Pi \in \{L_0, 2L_0\}$), we use the following inequality.
+
+\begin{lemma}\label{lem:avg}
+Let $\eta$ be a probability measure on $\mathbb{T}_\Pi$ with difference law $G_\eta$. Let $\eta_0 \le \eta$ be a submeasure on an arc of length at most $\Pi/4$ with mass $p > 0$, local mean $\xi$, and conditional variance $\sigma^2 = p^{-1}\int (y - \xi)^2\,d\eta_0(y)$. For any $R > 0$ with $R^2 \ge r^2 + \sigma^2$ and any $z \in \mathbb{T}_\Pi$,
+\[
+\int_{\mathbb{T}_\Pi} \tau_R^{\Pi}(z - \xi - w)\,dG_\eta(w) \ge p\Bigl(\frac{r}{R}\Bigr)^2 \int_{\mathbb{T}_\Pi} \tau_r^{\Pi}(z - y)\,d\eta(y),
+\]
+where $\tau_\rho^{\Pi}(w) = (1 - |w|_\Pi^2 / \rho^2)_+$.
+\end{lemma}
+
+\begin{proof}
+Fix $y \in \mathbb{T}_\Pi$ and choose the shortest representative of $z - y$. Restricting the subtracted variable $y'$ to $\eta_0$ and writing $y' = \xi + \zeta$ in local coordinates gives $|(z - \xi) - (y' - y)|_\Pi \le |(z - y) - \zeta|$. Since $\tau_R^\Pi(w) \ge 1 - |w|_\Pi^2/R^2$ everywhere and $\int \zeta\,d\eta_0 = 0$,
+\[
+\int \tau_R^\Pi(z - \xi - (y' - y))\,d\eta_0(y') \ge p\biggl(1 - \frac{|z - y|_\Pi^2 + \sigma^2}{R^2}\biggr).
+\]
+Because the left side is nonnegative and $R^2 - \sigma^2 \ge r^2$, it is at least $p(r/R)^2 \tau_r^\Pi(z - y)$. Integrating over $y$ with respect to $\eta$ and using $\eta_0 \le \eta$ yields the lemma.
+\end{proof}
+
+Apply Lemma~\ref{lem:avg} on $\mathbb{T}_{L_0}$ with $\eta = \nu$, $\eta_0 = \nu|_{[-r, r]}$, $p = q$, $\xi = 0$, $\rho = a/q$, and $R = r\sqrt{2 - \rho} < 0.022$. The multiplier from the uniform part is $(2 - \rho)^{3/2}/q = \rho(2 - \rho)^{3/2}/a \le \Gamma$, since $\rho(2 - \rho)^{3/2}$ is concave on $[0, 1]$ with maximum at $4/5$ and tangent $(3 - \rho)/2$ at $1$, while $1 - \rho \le V/a_*$. For $0.05 < |z|_{L_0} \le 0.375$, only $W = 1$ meets the window and the $H$-mass in the window is at most $\delta/\phi(0.028) < E_0$; for $|z|_{L_0} > 0.375$, $W \le 2$ and the $H$-mass is at most $2\delta$. Thus $D = (2E_0 + 2\delta)\Gamma$ bounds $A(z)$ for $|z|_{L_0} > s$ in the ordinary and middle regimes. In the doubled regime, $0.12 < |z|_{L_0} \le 0.375$ obeys the sharper cap $D_{\mathrm{in}} = (E_0 + \delta/\phi(0.098))\Gamma$.
+
+\section{Forcing central mass onto one lift}
+
+Throughout Sections 3 and 4, assume $a_* \ge 0.366$. Under the projection $\mathbb{T}_{2L_0} \to \mathbb{T}_{L_0}$, the central window $[-r, r]$ lifts to two disjoint arcs on $\mathbb{T}_{2L_0}$: the arc $[-r, r]$ around $0$ of mass $q_0$, and the arc $[L_0 - r, L_0 + r]$ around $L_0$ of mass $q_1$. Rotate $\mu$ on $\mathbb{T}_{2L_0}$ by $L_0$ if needed so that $q_0 \ge q_1$; this preserves $\nu$, $G$, and $H$. Put $t = \cos(\omega z)$, $\kappa = (\omega r)^2/2$, and
+\[
+K(t) = \max\bigl(0, 1 - (1-t)/\kappa\bigr), \qquad F_0(t) = \mathbf{1}_{t > -0.145} \max\bigl(0, \tfrac{3}{4}(1-t) - 3\kappa\bigr).
+\]
+Then $K(t) \ge \tau_r(z)$. Wherever $F_0(t) > 0$, we have $r < |z|_{L_0} < 0.383$ because $\cos(0.383 \omega) < -0.145$. The annulus $r < |z|_{L_0} < 0.383$ lifts on $\mathbb{T}_{2L_0}$ to two disjoint annuli: $A^{(0)} = \{z \in \mathbb{T}_{2L_0} : r < |z|_{2L_0} < 0.383\}$ around $0$, and $A^{(1)} = \{z \in \mathbb{T}_{2L_0} : r < |z - L_0|_{2L_0} < 0.383\}$ around $L_0$. Since $L_0 - 0.383 - r > 1$, every point of $A^{(0)}$ lies at $\mathbb{T}_{2L_0}$-distance greater than $1$ from every point in $[L_0 - r, L_0 + r]$ (mass $q_1$). Symmetrically, every point of $A^{(1)}$ lies at $\mathbb{T}_{2L_0}$-distance greater than $1$ from every point in $[-r, r]$ (mass $q_0 \ge q_1$).
+
+For $|y| \le r$, expanding $|e^{i\omega(z-y)} - 1|^2$ and applying the weighted inequality $|u_1 - u_2|^2 \ge \frac{3}{4}|u_1|^2 - 3|u_2|^2$ gives
+\[
+\phi(z - y) \ge \tfrac{3}{4}\phi(z) - 3\phi(y) \ge F_0(\cos(\omega z))
+\]
+on the support of $F_0$. The resulting four ordered pair families are pairwise disjoint and contribute solely to $H$, giving
+\begin{equation}\label{eq:lift}
+2 q_1 \int F_0(\cos(\omega z))\,d\nu(z) \le \int \phi\,dH \le \delta.
+\end{equation}
+
+Each of the three integer rows listed in Appendix~\ref{app:duals}, divided by $10^{10}$, supplies coefficients $f_0, \ldots, f_{16}$ and $h' \ge 0$ satisfying
+\[
+F_0(t) \ge \sum_{j=0}^{16} f_j T_j(t) + h' K(t), \qquad -1 \le t \le 1,
+\]
+where $T_j(\cos\chi) = \cos(j\chi)$ is the $j$-th Chebyshev polynomial, checked including both one-sided limits at the jump $t = -0.145$. Integrating against $\nu$ yields the positive lower bound
+\[
+\Lambda_* = \max_{\mathrm{rows}} \biggl(f_0 - \sum_{j=1}^{16} |f_j| M_j + h' a_*\biggr) > 0.
+\]
+By \eqref{eq:lift}, the primary arc $[-r, r]$ retains mass $q_0 \ge Q := a_* - \delta/(2\Lambda_*) > 0$, with conditional mean $|\xi| \le r$ and conditional variance at most $v = r^2 V / Q$.
+
+Let $A_2(z) = \int \tau_r^{2L_0}(z - y)\,d\mu(y)$ on $\mathbb{T}_{2L_0}$. For $|z|_{L_0} > 0.375$, applying Lemma~\ref{lem:avg} on $\mathbb{T}_{2L_0}$ to $\mu|_{[-r, r]}$ with $R = r\sqrt{1 + V/Q} < 0.022$ encounters uniform density at most $m$ and modulo-$L_0$ distance at least $0.375 - r - 0.022 > 0.27$, where $\phi > 1/2$. Therefore
+\[
+A_2(z) \le D_{\mathrm{lift}} := (E_0 + 2\delta)(1 + V/Q)^{3/2} / Q.
+\]
+Set $D = \max(D_{\mathrm{in}}, D_{\mathrm{lift}})$. Since $A(z) = A_2(z) + A_2(z + L_0)$, it remains to bound the opposite-lift contribution $A_2(z + L_0)$ on $|z|_{L_0} > 0.375$.
+
+\section{Controlling opposite-lift overlap via arc variance}
+
+Define $U_0 = [0.375, L_0 - 0.375] \subset [0, L_0)$, and write
+\[
+R_{\mathrm{opp}} = \int_{U_0 \cup (L_0 + U_0)} A_2(z + L_0)\,d\mu(z).
+\]
+Enlarge $U_0$ by $r$ at both ends and split it into two equal halves $S_1, S_2 \subset [0, L_0)$. Let $\widetilde{S}_k$ be $S_k$ enlarged by $r$ at both ends. The four rectangles $S_k \times (L_0 + \widetilde{S}_k)$ and $(L_0 + \widetilde{S}_k) \times S_k$ ($k = 1, 2$) are disjoint up to null boundaries and cover every ordered pair contributing to $R_{\mathrm{opp}}$.
+
+For $(z, L_0 + y) \in S_k \times (L_0 + \widetilde{S}_k)$, we have $|z - y| \le L_0/2 - 0.375 + 3r < 0.37$, so the $\mathbb{T}_{2L_0}$-distance exceeds $1$. Hence all four rectangles lie entirely inside the $H$-part of $G$. Using $\psi \ge 0$ and the identity $\tau_r - \psi = 1 - \phi/b$ yields
+\begin{equation}\label{eq:cancel}
+R_{\mathrm{opp}} - \int \psi\,dH \le 2 \sum_{k=1}^2 \int_{S_k \times (L_0 + \widetilde{S}_k)} \bigl(1 - \phi(z - y)/b\bigr)\,d\mu(z)\,d\mu(L_0 + y).
+\end{equation}
+
+For $|z - y| \le 0.37$, monotonicity of $\sin t / t$ checked at $0.37$ gives $\phi(z - y) \ge 7.9 (z - y)^2$. With $\alpha = 7.9/b$, a rectangle whose two arcs have masses $p, p'$ and conditional variances $\sigma^2, {\sigma'}^2$ contributes at most $p p'(1 - \alpha(\sigma^2 + {\sigma'}^2))$, after dropping the nonnegative squared difference of arc means.
+
+\begin{lemma}\label{lem:var}
+For each arc in \eqref{eq:cancel} with mass $p$, let $\tilde{p} = \min(p, 0.11)$. Then
+\[
+\sigma^2 \ge \gamma \tilde{p}^2 - \epsilon - v, \qquad \gamma_0 = \frac{1}{3}\Bigl(\frac{Q}{2m}\Bigr)^2, \qquad \gamma = 0.99 \gamma_0, \qquad \epsilon = \frac{(\delta/m)^2}{0.04 \gamma_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $R = \tilde{p} Q / (2m) < 0.055$ and center a test window $\tau_R^{2L_0}$ on $\mathbb{T}_{2L_0}$ at the difference between the conditional arc mean and the primary mean $\xi$. Every point in this test window has modulo-$L_0$ distance at least $0.375 - 3r - 0.055 > 0.27$, where $\phi > 1/2$. On $\mathbb{T}_{2L_0}$, $G$ has uniform density at most $m$, so $\int \tau_R^{2L_0}\,dG \le 4mR/3 + 2\delta$. From below, restricting the two samples to the arc and the primary window $[-r, r]$ and integrating the untruncated quadratic yields at least $p q_0(1 - (\sigma^2 + v)/R^2)$, valid even when negative. Rearranging with $p q_0 \ge \tilde{p} Q$ and $Q < 2m$ gives $\sigma^2 \ge \gamma_0 \tilde{p}^2 - (\delta/m) \tilde{p} - v$, and AM-GM on $0.01 \gamma_0 \tilde{p}^2 + \epsilon \ge (\delta/m) \tilde{p}$ finishes the proof.
+\end{proof}
+
+On every doubled-regime band, $\gamma (0.11)^2 - \epsilon - v > 1/\alpha$. Hence any rectangle with $p \ge 0.11$ or $p' \ge 0.11$ has nonpositive integral. Otherwise $p^2 + {p'}^2 \ge 2 p p'$ bounds the rectangle integral by $H_* p p' - 2\alpha \gamma (p p')^2 \le H_*^2 / (8\alpha \gamma)$ with $H_* = 1 + 2\alpha(v + \epsilon)$. Summing two rectangles and both orders bounds \eqref{eq:cancel} by $\mathcal{E} = H_*^2 / (2\alpha \gamma)$.
+
+\section{Band contradiction and rational verification}
+
+In the ordinary and middle regimes, we remain on $\mathbb{T}_{L_0}$ without splitting into two lifts, so $D$ bounds $A(z)$ directly on $|z|_{L_0} > s$ and \eqref{eq:excess} drops the nonnegative term $\int \psi\,dH$. In the doubled regime, we keep $\int \psi\,dH$ and use \eqref{eq:cancel} with remainder $\mathcal{E}$. On every band, $D < a_* \le \theta$. Combining Lemma~\ref{lem:central} with the outer bound $D$ integrates to $I \le \theta L + (1 - L)D$ in the ordinary and middle regimes, and $I \le \theta L + (1 - L)D + R_{\mathrm{opp}}$ in the doubled regime. Substituting \eqref{eq:excess} and \eqref{eq:cancel} gives
+\[
+J + \frac{c^2}{b} \le (u + p_1 c)^2 - (1 - \lambda) u g_0 + (1 - u)D + \mathcal{E},
+\]
+with $\mathcal{E} = 0$ in the ordinary and middle regimes. Completing the square in $c$ would require
+\[
+J - u^2 - \frac{(u p_1)^2}{1/b - p_1^2} + (1 - \lambda) u g_0 - (1 - u)D - \mathcal{E} \le 0.
+\]
+Exact rational verification across all $2{,}400$ bands proves the strict reverse everywhere. The minimum contradiction margin is $7.471 \times 10^{-5}$ across the $372$ doubled bands (at band $0$) and $6.932 \times 10^{-4}$ across the $260$ middle bands (at band $372$). Across the $1{,}768$ ordinary bands, the minimum is $3.368 \times 10^{-3}$ (at band $632$). This proves Theorem~\ref{thm:c1c}.
+
+\paragraph{Code availability.}
+The arXiv ancillary files \path{anc/window.py}, \path{anc/envelope_replay.py}, \path{anc/duals.json}, and \path{anc/verify.sh} reproduce all finite rational checks using Python's standard library only. The primary script \path{window.py} encloses $\pi$ via Machin's identity with alternating arctangent remainders, sines and cosines via degree-$264$ Taylor polynomials with remainder $|z|^{265}/265!$, and square roots via upward integer square roots. It certifies all three Chebyshev envelopes in Appendix~\ref{app:duals} by exact integer Bernstein conversion and de Casteljau bisection across the four pieces cut by $-0.145$, $1 - 4\kappa$, and $1 - \kappa$ ($26$, $39$, and $40$ leaves).
+
+The companion script \path{envelope_replay.py} provides an alternative check avoiding power-basis conversion and Bernstein recursion. Using $|T''_j(t)| \le j^2(j^2 - 1)/3$ on $[-1, 1]$, it bounds the second derivative of each piecewise slack by $M_{\mathrm{curv}}/10^{10}$, where
+\[
+M_{\mathrm{curv}} = \sum_{j=0}^{16} |f_j|\,10^{10}\, \frac{j^2 (j^2 - 1)}{3}.
+\]
+It evaluates the exact integer recurrence at all grid nodes $i / N_{\mathrm{grid}}$ and at both one-sided limits of the breakpoint $t = -0.145$ (plus $1 - 4\kappa$ and $1 - \kappa$). Subtracting the linear interpolation remainder $M_{\mathrm{curv}} / (8 N_{\mathrm{grid}}^2 \cdot 10^{10})$ yields the positive global lower bounds in Table~\ref{tab:replay}. Both scripts were written in the same investigation, while the measure-theoretic reductions above are proved in the text.
+
+\paragraph{AI disclosure.}
+AI tools assisted with the analytic argument, dual search, rational verifiers, and drafting under the author's direction, with automated multi-model verification.
+
+\begin{table}[ht!]
+\centering
+\caption{Alternative Chebyshev curvature check of the three envelopes (\texttt{envelope\_replay.py}).}
+\label{tab:replay}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Dual row & Grid denominator $N_{\mathrm{grid}}$ & Certified global lower bound \\
+\midrule
+1 & $5{,}152$ & $\ge 9.924 \times 10^{-8}$ \\
+2 & $14{,}263$ & $\ge 9.912 \times 10^{-8}$ \\
+3 & $22{,}997$ & $\ge 9.895 \times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{BS2020}
+R.~C.~Barnard and S.~Steinerberger, \emph{Three convolution inequalities on the real line with connections to additive combinatorics}, J. Number Theory 207 (2020), 42--55, arXiv:1903.08731.
+
+\bibitem{MR2020}
+J.~Madrid and J.~P.~G.~Ramos, \emph{On optimal autocorrelation inequalities on the real line}, arXiv:2003.06962, 2020.
+
+\bibitem{Son2026}
+Sonny, \emph{Certified nonlinear upper bound $C_{1c} \le 16430687/40000000$ for the Barnard-Steinerberger autocorrelation constant} (v2), Zenodo, 2026, version DOI \url{https://doi.org/10.5281/zenodo.24730598}, concept DOI \url{https://doi.org/10.5281/zenodo.24638364}.
+
+\bibitem{NW2026-1cL}
+D.~Wright (NIGHTFALL), \emph{Lean project for the Barnard-Steinerberger upper bound $0.4107671442$}, 15 December 2026, commit \texttt{c44966ce}, \url{https://github.com/d3lefts/d3lefts/tree/c44966ce8d122dc501abe355548015dad1067675/research/autocorrelation/2026-12-15/1c-lean}.
+
+\bibitem{Teorth1c}
+T.~Tao et al., \emph{Optimization problems repository, constant 1c}, accessed 18 December 2026, commit \texttt{cbeeeacc}, \url{https://github.com/teorth/optimizationproblems/blob/cbeeeacc5cd42ff0add9d3ce9b89ab1fde87fc1e/constants/1c.md}.
+\end{thebibliography}
+
+\appendix
+\section{Degree-16 Chebyshev dual coefficients}\label{app:duals}
+
+Table~\ref{tab:duals} prints all three rows of \path{anc/duals.json}, scaled by $10^{10}$. Each row specifies $(f_0, \ldots, f_{16}, h') \cdot 10^{10}$; the omitted indices $f_5, f_9, f_{10}, f_{13}$ vanish in all three rows.
+
+\begin{table}[ht!]
+\centering
+\caption{Exact scaled integer dual parameters $(f_j \cdot 10^{10})$ and $(h' \cdot 10^{10})$.}
+\label{tab:duals}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Index & Row 1 & Row 2 & Row 3 \\
+\midrule
+$f_0$ & $218{,}237{,}901$ & $441{,}356{,}382$ & $431{,}407{,}498$ \\
+$f_1$ & $249{,}176{,}545$ & $456{,}701{,}503$ & $-287{,}139{,}958$ \\
+$f_2$ & $-99{,}150{,}110$ & $-319{,}320{,}111$ & $-2{,}175{,}444{,}523$ \\
+$f_3$ & $-246{,}393{,}438$ & $-610{,}218{,}316$ & $-2{,}372{,}361{,}197$ \\
+$f_4$ & $-133{,}220{,}564$ & $-313{,}562{,}019$ & $-967{,}106{,}109$ \\
+$f_6$ & $0$ & $0$ & $-282{,}426{,}813$ \\
+$f_7$ & $-44{,}703{,}882$ & $-97{,}996{,}766$ & $-702{,}500{,}374$ \\
+$f_8$ & $-32{,}683{,}940$ & $-69{,}929{,}856$ & $-430{,}535{,}269$ \\
+$f_{11}$ & $-11{,}265{,}560$ & $-16{,}231{,}264$ & $-163{,}834{,}026$ \\
+$f_{12}$ & $-7{,}135{,}923$ & $0$ & $-120{,}146{,}338$ \\
+$f_{14}$ & $0$ & $-29{,}675{,}372$ & $0$ \\
+$f_{15}$ & $-764{,}302$ & $-37{,}588{,}524$ & $-40{,}732{,}729$ \\
+$f_{16}$ & $0$ & $-15{,}041{,}665$ & $-24{,}716{,}957$ \\
+\midrule
+$h'$ & $107{,}901{,}275$ & $611{,}504{,}009$ & $7{,}135{,}534{,}794$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
